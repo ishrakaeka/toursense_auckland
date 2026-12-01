@@ -1,10 +1,10 @@
-TourSense Auckland
+**TourSense Auckland**
 
 TourSense is an interactive map that shows how visitors feel about places around Auckland, New Zealand. It applies aspect-based sentiment analysis (ABSA) to Google reviews. Instead of giving each place a single "good or bad" score, it breaks sentiment down into five aspects: Service, Price & Value, Facilities & Access, Environment and Product Quality. SHAP explanations show which words in real reviews drove each result.
 
 Live site: https://nzsentiment.online
 
-How it works
+**How it works**
 
 All machine learning runs offline in the pipeline/ notebooks. The results are stored in a PostgreSQL database, and the website only reads those finished results. No model runs when someone opens the map.
 
@@ -36,7 +36,7 @@ Labels: each review is scored per aspect as -1 (negative), 0 (not mentioned), or
 Labelled sets: about 1,000 training reviews and a 160-review gold test set (40 per category)
 Raw review text is not included in this repository, in line with the Google Maps Platform terms of service.
 
-Results
+**Results**
 
 Track A: whole-review sentiment
 
@@ -57,14 +57,15 @@ The zero-shot baseline is yangheng/deberta-v3-base-absa-v1.1. The final model fi
 
 Track A and Track B are measured at different levels (whole review vs. per aspect), so their scores are not directly comparable.
 
-Tech stack
+**Tech stack**
 
 Modelling: Python, pandas, scikit-learn, VADER, Hugging Face Transformers, PyTorch, SHAP
 Database: PostgreSQL with PostGIS (suburb polygons)
 Backend: Flask, served by Gunicorn behind Nginx (HTTPS via Certbot)
 Frontend: Leaflet.js, marker clustering, suburb layer, search, category filters
 Hosting: AWS EC2
-Repository structure
+
+**Repository structure**
 
 toursense_auckland/
 ├── app.py                 Flask app and API routes
@@ -77,7 +78,7 @@ toursense_auckland/
 ├── data/                  Labelled training and test sets
 └── database/
     └── schema.sql         Table structure for absa_auckland
-API endpoints
+**API endpoints**
 
 Endpoint	Returns
 GET /api/places	All places with overall and per-aspect sentiment
@@ -85,7 +86,7 @@ GET /api/suburbs	GeoJSON of suburb polygons with aggregated sentiment
 GET /api/places/<place_id>/shap	Review snippets explaining each aspect for one place
 A place's overall sentiment is labelled positive above 0.15, negative below -0.15, and neutral otherwise.
 
-Running the website locally
+**Running the website locally**
 
 Clone the repo and create a virtual environment:
 git clone https://github.com/poojakarki11/toursense_auckland.git
@@ -105,13 +106,13 @@ flask --app app run
 Then open http://127.0.0.1:5000.
 The .env file is excluded from Git and must never be committed.
 
-Reproducing the pipeline
+**Reproducing the pipeline**
 
 Run the notebooks in pipeline/ in numbered order. Step 01 needs your own Google Places API key.
 
 The trained model weights are too large for GitHub and are not included in this repository.
 
-Limitations
+**Limitations**
 
 Product Quality is the weakest aspect (macro-F1 0.64), and some phrases are assigned to a neighbouring aspect.
 SHAP explanations highlight the single strongest word per aspect, which is not always how a person would explain a rating.
